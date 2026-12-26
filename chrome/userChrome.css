@@ -31,6 +31,7 @@
 
 menupopup, panel  {
     --panel-shadow-margin: 0px !important;
+    --panel-background-color: rgba(35, 33, 54, 0) !important;
 }
 
 
@@ -53,8 +54,30 @@ menupopup, panel  {
 }
 
 
-#contentAreaContextMenu {
-  background-color: transparent !important; 
+/* context menu */
+
+:root {
+  --panel-background-color: rgba(35, 33, 54, 0) !important;
+  --panel-text-color: #e0def4 !important;
+}
+
+#contentAreaContextMenu,
+menupopup,
+panel[type="arrow"],
+#sidebar-box menupopup,
+#tabContextMenu {
+  -moz-appearance: none !important;
+  background: rgba(35, 33, 54, 0.5) !important;
+  --panel-background-color: transparent !important;
+  --panel-text-color: #e0def4 !important;
+}
+
+#contentAreaContextMenu > menupopup > .popup-internal-box,
+menupopup > .popup-internal-box,
+panel[type="arrow"] > .panel-arrowcontent,
+#sidebar-box menupopup > .popup-internal-box,
+#tabContextMenu > .popup-internal-box {
+  background: transparent !important;
 }
 
 :root[tabsintitlebar="true"] #nav-bar{

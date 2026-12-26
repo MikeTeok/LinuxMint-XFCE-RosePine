@@ -7,8 +7,35 @@ function fixaudio
     ffmpeg -i "$argv[1]" -c:v copy -c:a pcm_s16le -ar 48000 "$argv[2]"
 end
 
+function fixvideo_for_insta
+    ffmpeg -i "$argv[1]" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k "$argv[2]"
+end
+
+function make_video_compatible_w_subs
+    ffmpeg -fflags +genpts -i "$argv[1]" -map 0:v:0 -map 0:a:0 -c:v libx264 -pix_fmt yuv420p -profile:v high -level 4.2 -crf 18 -preset slow -c:a aac -b:a 160k -movflags +faststart -vf "subtitles='$argv[1]':force_style='fontname=arial,fontsize=20'" ."$argv[2]"
+    ffmpeg -i ."$argv[2]" -vf "thumbnail,scale=-1:480,format=yuv420p,drawbox=y=360:x=0:w=iw:h=120:color=black@0.6:t=fill,drawtext=fontfile=/home/miketeok/.local/share/fonts/intelone-display-bold.ttf:text=$argv[3]:fontcolor=white:fontsize=48:x=(w-text_w)/2:y=420:shadowcolor=black:shadowx=2:shadowy=2" -frames:v 1 -update 1 .thumbnail.jpg
+    ffmpeg -i ."$argv[2]" -i .thumbnail.jpg -map 0 -map 1 -c copy -disposition:v:1 attached_pic "$argv[2]"
+    rm -rf .thumbnail.jpg ."$argv[2]"
+end
+
+function make_video_compatible
+    ffmpeg -fflags +discardcorrupt -avoid_negative_ts make_zero -i "$argv[1]" -map 0:v:0 -map 0:a:0 -c:v libx264 -pix_fmt yuv420p -profile:v high -level 4.2 -crf 18 -preset slow -c:a aac -b:a 160k -movflags +faststart ."$argv[2]"
+    ffmpeg -i ."$argv[2]" -vf "thumbnail,scale=-1:480,format=yuv420p,drawbox=y=360:x=0:w=iw:h=120:color=black@0.6:t=fill,drawtext=fontfile=/home/miketeok/.local/share/fonts/intelone-display-bold.ttf:text=$argv[3]:fontcolor=white:fontsize=48:x=(w-text_w)/2:y=420:shadowcolor=black:shadowx=2:shadowy=2" -frames:v 1 -update 1 .thumbnail.jpg
+    ffmpeg -i ."$argv[2]" -i .thumbnail.jpg -map 0 -map 1 -c copy -disposition:v:1 attached_pic "$argv[2]"
+    rm -rf .thumbnail.jpg ."$argv[2]"
+end
+
 function trimvideo
     ffmpeg -ss "$argv[3]" -to "$argv[4]" -i "$argv[1]" -c:v libx264 -preset fast -crf 23 -c:a pcm_s16le -ar 48000 "$argv[2]"  
+end
+
+function add_thumbnail
+    set text (basename $argv[1] | sed 's/\.[^.]*$//')
+    mv "$argv[1]" ".$argv[1]"
+    ffmpeg -i ."$argv[1]" -vf "thumbnail,scale=-1:480,format=yuv420p,drawbox=y=0:x=0:w=iw:h=ih:color=black@0.6:t=fill,drawtext=fontfile=/home/miketeok/.local/share/fonts/字小魂扶摇手书.ttf:text=$text:fontcolor=white:fontsize=64:x=(w-text_w)/2:y=210:shadowcolor=black:shadowx=2:shadowy=2" -frames:v 1 -update 1 .thumbnail.jpg
+    ffmpeg -i ."$argv[1]" -i .thumbnail.jpg -map 0 -map 1 -c copy -disposition:v:1 attached_pic "$argv[1]"
+    rm -rf .thumbnail.jpg ."$argv[1]"
+
 end
 
 function nfetch
@@ -34,3 +61,17 @@ end
 function launchMMwebapp
     /home/miketeok/Documents/scripts/start_MM_server.sh
 end
+
+function dsh
+    /home/miketeok/.dsh/zen-manage.sh status >/dev/null 2>&1; or /home/miketeok/.dsh/zen-manage.sh start
+    npx @deepseek-ai/dsh web --trusted-host gmint.tail28fca8.ts.net
+end
+
+function ltx-studio
+    /home/miketeok/Documents/Github/ltx-chain-studio/studio-tui
+end
+
+function startMC
+    java -Xmx2G -jar $argv[1] nogui
+end
+

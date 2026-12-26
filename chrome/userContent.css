@@ -8,6 +8,7 @@
 @import "./includes/messenger.css";
 @import "./includes/instagram.css";
 @import "./includes/claude.css";
+@import "./includes/dsh.css";
 
 @-moz-document  {
       /* put ALL your global tweaks here */

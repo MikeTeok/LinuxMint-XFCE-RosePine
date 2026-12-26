@@ -11,3 +11,13 @@ export PATH="$HOME/Documents/StandaloneApp/nvim-linux-x86_64/bin:$PATH"
 set -gx PATH $PATH /home/miketeok/.lmstudio/bin
 # End of LM Studio CLI section
 
+
+# opencode
+fish_add_path /home/miketeok/.opencode/bin
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
+
+# Added by Radicle.
+export PATH="$PATH:/home/miketeok/.radicle/bin"

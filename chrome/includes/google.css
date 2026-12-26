@@ -1,6 +1,6 @@
 
 @-moz-document domain(google.com), domain(accounts.google.com), domain(mail.google.com), domain(drive.google.com) {
-    .sfbg, .minidiv .sfbg, .DZ13He, .qEn1od, .Zze5V {
+    .sfbg, .minidiv .sfbg, .DZ13He, .qEn1od, .Zze5V, .PnNbc {
         background-color: transparent !important;
         background: transparent !important;
         backdrop-filter: blur(20px);        
@@ -8,10 +8,13 @@
     body, html, div#search > * , #gb {
         background-color: transparent !important;
     }
+    :root {
+        --xhUGwc: transparent !important;
+    }
     .uU7dJb {
         border: none !important;
     }
-    .g, .appbar, .c93Gbe, .f6F9Be, .JiJthb, .JiJthb .GKS7s:not([selected]) {
+    .g, .appbar, .c93Gbe, .f6F9Be, .JiJthb, .JiJthb .GKS7s:not([selected]), .lE72Gc {
         background-color: transparent !important;
     }
     div#rso {
@@ -22,11 +25,14 @@
     div#cnt > div {
 
     }
-    .RNNXgb, .Lu57id, .GKS7s, .fKmH1e {
+    .RNNXgb, .Lu57id, .GKS7s, .fKmH1e, .elRzpc, .N4Jf1d {
         background-color: rgba(35, 33, 54, 0.5) !important;
     }
-    .RNNXgb:hover, .sbhl {
+    .RNNXgb:hover, .sbhl, .elRzpc:hover, .N4Jf1d:hover, .OUQe0e .eGAasd:not(.OUQe0e .lRBvze):hover, .zkL70c .BNFZSe:hover, .zkL70c .C29OMb:hover, .zkL70c .bKxaof:hover, .zkL70c .cEme7d:hover, .zkL70c .t1Pcf:hover, .zkL70c .wVj4w:hover, .OUQe0e .eGAasd:not(.OUQe0e .lRBvze):hover {
         background-color: hsla(0,0%,100%,.08) !important;
+    }
+    .zkL70c .BNFZSe, .zkL70c .C29OMb, .zkL70c .bKxaof, .zkL70c .cEme7d, .zkL70c .t1Pcf, .zkL70c .wVj4w, .OUQe0e .eGAasd:not(.OUQe0e .lRBvze) {
+        background-color: rgba(35, 33, 54, 0.5) !important;
     }
     .aajZCb, .WNN1b, .VHFyob .CvDJxb{
         background: rgba(35, 33, 54, 0.7) !important;
@@ -111,7 +117,7 @@
     .b0KoTc {
         color: #e0def4 !important;
     }
-    .RDmXvc {
+    .RDmXvc, .iIXkZe {
         background-image: linear-gradient(transparent 0px,rgba(35, 33, 54, 0.5) 52px,rgb(35, 33, 54) 80px) !important;
     }
     .zNsLfb, .Fgyi2e{
