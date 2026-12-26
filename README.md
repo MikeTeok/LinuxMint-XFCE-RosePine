@@ -4,6 +4,9 @@ A rice for my personal LinuxMint XFCE Version
 the code is very smelly, please dont mind.  
 Read [Wiki](https://github.com/MikeTeok/LinuxMint-XFCE-RosePine/wiki)
 
+## 26 Dec 2026 Update:
+To enhance the experience, I decided to use [warm-moon](https://github.com/MikeTeok/warm-moon) to replace eww and plank.
+
 ## Read 12 Apr Dev log:  
 Added powerbar window expand shrink animation   
 but with some artifact when spamming hover event  
